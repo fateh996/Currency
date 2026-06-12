@@ -1,0 +1,6 @@
+{
+  "name": "S-System Family Currency",
+  "description": "Sleek points-based behavior evaluation and QR-code UPI payment system for families, inspired by Classroom of the Elite and powered by the S-System Chairman AI.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

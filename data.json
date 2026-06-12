@@ -1,0 +1,121 @@
+{
+  "members": [
+    {
+      "id": "member-chairman",
+      "name": "Chairman Keith",
+      "role": "chairman",
+      "points": 5000,
+      "classRank": "A",
+      "pin": "2423",
+      "avatar": "👑"
+    },
+    {
+      "id": "member-kiara",
+      "name": "Kiara",
+      "role": "student",
+      "points": 1500,
+      "classRank": "B",
+      "pin": "",
+      "avatar": "🦄"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward-1",
+      "title": "Skip Evening Chore",
+      "description": "Gives you a total pass on washing dishes or taking out trash for one evening.",
+      "cost": 200,
+      "stock": "unlimited"
+    },
+    {
+      "id": "reward-2",
+      "title": "Tomorrow's Menu Choice",
+      "description": "You have full control over tomorrow's family lunch or dinner choice.",
+      "cost": 350,
+      "stock": 5
+    },
+    {
+      "id": "reward-3",
+      "title": "1 Hr Dedicated Gaming Time",
+      "description": "Guaranteed conflict-free screen or console time for exactly 60 minutes.",
+      "cost": 150,
+      "stock": "unlimited"
+    },
+    {
+      "id": "reward-4",
+      "title": "Custom Dessert Redemption",
+      "description": "Order any available premium pastry or ice cream from the chairman's secret reserve.",
+      "cost": 100,
+      "stock": 10
+    },
+    {
+      "id": "reward-5",
+      "title": "Request Major Chairman Favor",
+      "description": "The Chairman will perform a personalized high-priority favor of your choosing.",
+      "cost": 1000,
+      "stock": 1
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-1",
+      "type": "credit",
+      "behavior": "Completing school homework and reading on time",
+      "points": 80
+    },
+    {
+      "id": "rule-2",
+      "type": "credit",
+      "behavior": "Helping set up dinner and washing kitchen dishes perfectly",
+      "points": 50
+    },
+    {
+      "id": "rule-3",
+      "type": "credit",
+      "behavior": "Exhibiting polite manners and cooperative behavior",
+      "points": 35
+    },
+    {
+      "id": "rule-4",
+      "type": "credit",
+      "behavior": "Tidying own bedroom and making the bed daily",
+      "points": 40
+    },
+    {
+      "id": "rule-5",
+      "type": "credit",
+      "behavior": "Special lawn watering or weekend project helper initiative",
+      "points": 100
+    },
+    {
+      "id": "rule-6",
+      "type": "penalty",
+      "behavior": "Engaging in loud arguments, disrespect or negative manners",
+      "points": 80
+    },
+    {
+      "id": "rule-7",
+      "type": "penalty",
+      "behavior": "Neglecting scheduled chores or leaving room disorganized",
+      "points": 50
+    },
+    {
+      "id": "rule-8",
+      "type": "penalty",
+      "behavior": "Leaving household electronics, gaming consoles or lights on unattended",
+      "points": 30
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-initial-1",
+      "timestamp": "2026-06-12T01:00:00.000Z",
+      "fromId": "system_head",
+      "toId": "member-kiara",
+      "amount": 1500,
+      "type": "earn",
+      "description": "Initial setup endowment for student entry under Kiara",
+      "status": "completed"
+    }
+  ]
+}
