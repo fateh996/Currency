@@ -147,6 +147,13 @@ function loadState(): SystemState {
     if (fs.existsSync(DATA_FILE_PATH)) {
       const raw = fs.readFileSync(DATA_FILE_PATH, "utf8");
       const state = JSON.parse(raw) as SystemState;
+      // Re-fill rewards or rules if they are empty
+      if (!state.rewards || state.rewards.length === 0) {
+        state.rewards = JSON.parse(JSON.stringify(defaultState.rewards));
+      }
+      if (!state.rules || state.rules.length === 0) {
+        state.rules = JSON.parse(JSON.stringify(defaultState.rules));
+      }
       // Re-verify and recalculate class rank dynamically to keep standard consistent
       state.members = state.members.map(m => ({
         ...m,
@@ -189,6 +196,17 @@ async function startServer() {
     activeState = JSON.parse(JSON.stringify(defaultState));
     saveState(activeState);
     res.json({ message: "S-System registry reset to standard school baselines.", state: activeState });
+  });
+
+  app.post("/api/system/sync", (req, res) => {
+    const newState = req.body;
+    if (newState && newState.members && newState.rewards) {
+      activeState = newState;
+      saveState(activeState);
+      res.json({ message: "S-System registry synced with client ledger.", state: activeState });
+    } else {
+      res.status(400).json({ error: "Invalid sync state payload form." });
+    }
   });
 
   // Manage Family Members

@@ -22,10 +22,29 @@ export default function App() {
       const response = await fetch('/api/system/state');
       if (!response.ok) throw new Error('Failed to retrieve S-System registry matrix.');
       const data = await response.json();
-      setState(data);
+      
+      const local = localStorage.getItem('s_system_state');
+      if (local) {
+        const parsedLocal = JSON.parse(local);
+        // Sync local state to server to keep ephemeral container populated
+        await fetch('/api/system/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: local
+        });
+        setState(parsedLocal);
+      } else {
+        setState(data);
+        localStorage.setItem('s_system_state', JSON.stringify(data));
+      }
     } catch (err: any) {
       console.error(err);
-      setErrorMsg(err.message || 'Error pulling database.');
+      const local = localStorage.getItem('s_system_state');
+      if (local) {
+        setState(JSON.parse(local));
+      } else {
+        setErrorMsg(err.message || 'Error pulling database.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -37,6 +56,13 @@ export default function App() {
     const timer = setInterval(fetchState, 10000);
     return () => clearInterval(timer);
   }, []);
+
+  // Update local storage watch whenever state changes
+  useEffect(() => {
+    if (state) {
+      localStorage.setItem('s_system_state', JSON.stringify(state));
+    }
+  }, [state]);
 
   // API Call bindings
   const handleGrantPoints = async (memberId: string, amount: number, type: 'earn' | 'penalty', description: string) => {
@@ -119,6 +145,7 @@ export default function App() {
       const response = await fetch('/api/system/reset', { method: 'POST' });
       if (!response.ok) throw new Error('Matrix wipe command abort.');
       const data = await response.json();
+      localStorage.removeItem('s_system_state'); // Clear local storage too!
       setState(data.state);
       alert('S-System reset database complete.');
     } catch (err: any) {
